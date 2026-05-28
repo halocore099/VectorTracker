@@ -1,0 +1,23 @@
+:root {
+  /* All --vt-* variables defined here — themes only override these */
+  --vt-accent: #ff4655;
+  --vt-bg: rgba(0, 0, 0, 0.75);
+  --vt-text: #ece8e1;
+  --vt-radius: 4px;
+  --vt-font: 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: transparent !important;
+  overflow: hidden;
+  font-family: var(--vt-font);
+  color: var(--vt-text);
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+}
+
+/* Elements that need clicks re-enable pointer-events locally */
+.interactive { pointer-events: auto; }
