@@ -175,7 +175,7 @@ pub fn run() {
 
             // Start game poller
             let handle = app.handle().clone();
-            tokio::spawn(async move {
+            tauri::async_runtime::spawn(async move {
                 poller::start_poller(handle).await;
             });
 
