@@ -7,15 +7,15 @@
   --vt-font: 'Inter', system-ui, sans-serif;
 }
 
+html { background: transparent; }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  background: transparent !important;
+  background: transparent;
   overflow: hidden;
   font-family: var(--vt-font);
   color: var(--vt-text);
-  width: 1920px;
-  height: 1080px;
   pointer-events: none;
 }
 
