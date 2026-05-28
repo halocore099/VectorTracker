@@ -1,0 +1,8 @@
+:root {
+  --vt-accent: #7b68ee;
+  --vt-bg: rgba(8, 8, 12, 0.90);
+  --vt-text: #e0e0f0;
+  --vt-radius: 6px;
+  --vt-font: 'Inter', system-ui, sans-serif;
+  --vt-border: rgba(123, 104, 238, 0.4);
+}

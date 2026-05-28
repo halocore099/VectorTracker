@@ -1,9 +1,12 @@
 <script lang="ts">
-  // Overlay root — plugin components mount here
+  import ThemeEngine from '$lib/ThemeEngine.svelte';
+  let activeTheme = 'default';
 </script>
 
+<ThemeEngine theme={activeTheme} />
+
 <main>
-  <!-- Plugin components render here in later tasks -->
+  <!-- Plugin components mount here in Tasks 7-9 -->
 </main>
 
 <style>
