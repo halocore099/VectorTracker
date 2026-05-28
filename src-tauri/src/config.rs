@@ -45,7 +45,8 @@ pub fn save_config(path: &PathBuf, config: &UserConfig) -> Result<(), std::io::E
     if let Some(parent) = path.parent() {
         std::fs::create_dir_all(parent)?;
     }
-    let json = serde_json::to_string_pretty(config).unwrap();
+    let json = serde_json::to_string_pretty(config)
+        .map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidData, e))?;
     std::fs::write(path, json)
 }
 
