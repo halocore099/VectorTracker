@@ -173,6 +173,13 @@ pub fn run() {
                 })
                 .build(app)?;
 
+            // In dev: open dashboard immediately so there's something to look at
+            #[cfg(dev)]
+            if let Some(win) = app.get_webview_window("dashboard") {
+                let _ = win.show();
+                let _ = win.set_focus();
+            }
+
             // Start game poller
             let handle = app.handle().clone();
             tauri::async_runtime::spawn(async move {
