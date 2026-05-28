@@ -18,8 +18,18 @@
   let config: UserConfig | null = $state(null);
   const themes = ['default', 'dark', 'minimal'];
 
+  const DEFAULT_CONFIG: UserConfig = {
+    premium: false,
+    active_theme: 'default',
+    plugins: { economy_advisor: true, map_callouts: true, ghost_round: true, callout_keybind: 'Alt', ghost_round_threshold: 3 },
+  };
+
   onMount(async () => {
-    config = await invoke<UserConfig>('get_config');
+    try {
+      config = await invoke<UserConfig>('get_config');
+    } catch {
+      config = DEFAULT_CONFIG;
+    }
   });
 
   async function save() {
