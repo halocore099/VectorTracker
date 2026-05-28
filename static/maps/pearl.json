@@ -1,0 +1,17 @@
+{
+  "map": "Pearl",
+  "callouts": [
+    { "name": "A Site", "x": 0.78, "y": 0.28 },
+    { "name": "A Main", "x": 0.85, "y": 0.42 },
+    { "name": "A Short", "x": 0.68, "y": 0.35 },
+    { "name": "Art", "x": 0.62, "y": 0.50 },
+    { "name": "B Site", "x": 0.22, "y": 0.28 },
+    { "name": "B Main", "x": 0.15, "y": 0.42 },
+    { "name": "B Short", "x": 0.32, "y": 0.35 },
+    { "name": "Mid", "x": 0.50, "y": 0.50 },
+    { "name": "Mid Top", "x": 0.50, "y": 0.38 },
+    { "name": "Shops", "x": 0.42, "y": 0.42 },
+    { "name": "Attacker Spawn", "x": 0.50, "y": 0.82 },
+    { "name": "Defender Spawn", "x": 0.50, "y": 0.12 }
+  ]
+}

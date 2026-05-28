@@ -1,0 +1,17 @@
+{
+  "map": "Breeze",
+  "callouts": [
+    { "name": "A Site", "x": 0.78, "y": 0.28 },
+    { "name": "A Hall", "x": 0.85, "y": 0.40 },
+    { "name": "A Cave", "x": 0.70, "y": 0.40 },
+    { "name": "A Elbow", "x": 0.72, "y": 0.55 },
+    { "name": "B Site", "x": 0.22, "y": 0.28 },
+    { "name": "B Hall", "x": 0.15, "y": 0.40 },
+    { "name": "B Cave", "x": 0.30, "y": 0.40 },
+    { "name": "Mid", "x": 0.50, "y": 0.50 },
+    { "name": "Mid Cannon", "x": 0.50, "y": 0.38 },
+    { "name": "Attacker Spawn", "x": 0.50, "y": 0.82 },
+    { "name": "Defender Spawn", "x": 0.50, "y": 0.12 },
+    { "name": "Chute", "x": 0.58, "y": 0.55 }
+  ]
+}

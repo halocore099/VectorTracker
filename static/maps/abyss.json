@@ -1,0 +1,17 @@
+{
+  "map": "Abyss",
+  "callouts": [
+    { "name": "A Site", "x": 0.78, "y": 0.28 },
+    { "name": "A Main", "x": 0.85, "y": 0.40 },
+    { "name": "A Ledge", "x": 0.72, "y": 0.22 },
+    { "name": "A Bridge", "x": 0.68, "y": 0.40 },
+    { "name": "B Site", "x": 0.22, "y": 0.28 },
+    { "name": "B Main", "x": 0.15, "y": 0.40 },
+    { "name": "B Ledge", "x": 0.28, "y": 0.22 },
+    { "name": "B Bridge", "x": 0.32, "y": 0.40 },
+    { "name": "Mid", "x": 0.50, "y": 0.50 },
+    { "name": "Mid Bridge", "x": 0.50, "y": 0.38 },
+    { "name": "Attacker Spawn", "x": 0.50, "y": 0.82 },
+    { "name": "Defender Spawn", "x": 0.50, "y": 0.12 }
+  ]
+}

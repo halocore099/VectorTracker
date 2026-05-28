@@ -1,0 +1,17 @@
+{
+  "map": "Split",
+  "callouts": [
+    { "name": "A Site", "x": 0.75, "y": 0.25 },
+    { "name": "A Main", "x": 0.82, "y": 0.40 },
+    { "name": "A Heaven", "x": 0.70, "y": 0.20 },
+    { "name": "A Ramps", "x": 0.68, "y": 0.50 },
+    { "name": "B Site", "x": 0.25, "y": 0.25 },
+    { "name": "B Main", "x": 0.18, "y": 0.40 },
+    { "name": "B Heaven", "x": 0.30, "y": 0.20 },
+    { "name": "Sewer", "x": 0.35, "y": 0.55 },
+    { "name": "Mid", "x": 0.50, "y": 0.50 },
+    { "name": "Mail", "x": 0.50, "y": 0.38 },
+    { "name": "Attacker Spawn", "x": 0.50, "y": 0.82 },
+    { "name": "Defender Spawn", "x": 0.50, "y": 0.12 }
+  ]
+}

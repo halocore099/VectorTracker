@@ -1,0 +1,17 @@
+{
+  "map": "Sunset",
+  "callouts": [
+    { "name": "A Site", "x": 0.78, "y": 0.28 },
+    { "name": "A Main", "x": 0.85, "y": 0.42 },
+    { "name": "A Elbow", "x": 0.68, "y": 0.38 },
+    { "name": "A Corner", "x": 0.72, "y": 0.22 },
+    { "name": "B Site", "x": 0.22, "y": 0.28 },
+    { "name": "B Main", "x": 0.15, "y": 0.42 },
+    { "name": "Mid", "x": 0.50, "y": 0.50 },
+    { "name": "Mid Market", "x": 0.50, "y": 0.38 },
+    { "name": "Mid Top", "x": 0.50, "y": 0.28 },
+    { "name": "Attacker Spawn", "x": 0.50, "y": 0.82 },
+    { "name": "Defender Spawn", "x": 0.50, "y": 0.12 },
+    { "name": "Tiles", "x": 0.38, "y": 0.45 }
+  ]
+}

@@ -1,6 +1,7 @@
 <script lang="ts">
   import ThemeEngine from '$lib/ThemeEngine.svelte';
   import EconomyAdvisor from '../plugins/EconomyAdvisor.svelte';
+  import CalloutOverlay from '../plugins/CalloutOverlay.svelte';
   let activeTheme = 'default';
 </script>
 
@@ -8,6 +9,7 @@
 
 <main>
   <EconomyAdvisor />
+  <CalloutOverlay />
 </main>
 
 <style>

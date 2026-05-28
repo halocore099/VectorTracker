@@ -1,0 +1,17 @@
+{
+  "map": "Fracture",
+  "callouts": [
+    { "name": "A Site", "x": 0.78, "y": 0.28 },
+    { "name": "A Main", "x": 0.85, "y": 0.35 },
+    { "name": "A Drop", "x": 0.72, "y": 0.35 },
+    { "name": "A Ropes", "x": 0.78, "y": 0.50 },
+    { "name": "B Site", "x": 0.22, "y": 0.28 },
+    { "name": "B Main", "x": 0.15, "y": 0.35 },
+    { "name": "B Arcade", "x": 0.28, "y": 0.35 },
+    { "name": "B Tower", "x": 0.22, "y": 0.50 },
+    { "name": "Attacker Spawn", "x": 0.50, "y": 0.15 },
+    { "name": "Attacker Bridge", "x": 0.50, "y": 0.35 },
+    { "name": "Dish", "x": 0.50, "y": 0.55 },
+    { "name": "Defender Spawn", "x": 0.50, "y": 0.75 }
+  ]
+}

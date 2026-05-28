@@ -1,0 +1,17 @@
+{
+  "map": "Ascent",
+  "callouts": [
+    { "name": "A Main", "x": 0.72, "y": 0.38 },
+    { "name": "A Site", "x": 0.78, "y": 0.28 },
+    { "name": "A Short", "x": 0.68, "y": 0.25 },
+    { "name": "CT Spawn", "x": 0.62, "y": 0.55 },
+    { "name": "Mid", "x": 0.50, "y": 0.50 },
+    { "name": "Market", "x": 0.45, "y": 0.42 },
+    { "name": "B Main", "x": 0.28, "y": 0.38 },
+    { "name": "B Site", "x": 0.22, "y": 0.28 },
+    { "name": "B Short", "x": 0.32, "y": 0.25 },
+    { "name": "Attacker Spawn", "x": 0.50, "y": 0.82 },
+    { "name": "Mid Catwalk", "x": 0.58, "y": 0.48 },
+    { "name": "Defender Spawn", "x": 0.50, "y": 0.15 }
+  ]
+}
