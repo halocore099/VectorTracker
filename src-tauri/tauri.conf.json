@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "tmpvt-scaffold",
+  "productName": "VectorTracker",
   "version": "0.1.0",
-  "identifier": "com.navitank.tmpvt-scaffold",
+  "identifier": "com.vectortracker.app",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "devUrl": "http://localhost:1420",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "tmpvt-scaffold",
+        "title": "VectorTracker",
         "width": 800,
         "height": 600
       }
