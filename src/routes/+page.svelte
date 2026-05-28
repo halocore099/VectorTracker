@@ -1,12 +1,13 @@
 <script lang="ts">
   import ThemeEngine from '$lib/ThemeEngine.svelte';
+  import EconomyAdvisor from '../plugins/EconomyAdvisor.svelte';
   let activeTheme = 'default';
 </script>
 
 <ThemeEngine theme={activeTheme} />
 
 <main>
-  <!-- Plugin components mount here in Tasks 7-9 -->
+  <EconomyAdvisor />
 </main>
 
 <style>
