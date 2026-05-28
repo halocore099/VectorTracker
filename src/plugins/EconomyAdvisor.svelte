@@ -49,7 +49,7 @@
 
       state = {
         recommendation,
-        can_full_buy_next: myCredits + 4900 >= 3900,
+        can_full_buy_next: myCredits + 3000 >= 3900, // save now + win next round income
         ally_credits: credits,
       };
     });

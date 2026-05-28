@@ -45,7 +45,8 @@ pub fn compute_economy(game_data: &serde_json::Value) -> Option<TeamEconState> {
     let recommendation = buy_recommendation_from_credits(&ally_credits);
     let my_credits = game_data["activePlayer"]["remainingMoney"]
         .as_u64().unwrap_or(0) as u32;
-    let can_full_buy_next = will_afford_full_buy_next(my_credits, false);
+    // "win next round" scenario — if saving now and winning, can they full buy?
+    let can_full_buy_next = will_afford_full_buy_next(my_credits, true);
 
     Some(TeamEconState { recommendation, can_full_buy_next, ally_credits })
 }
@@ -117,5 +118,19 @@ mod tests {
         let state = state.unwrap();
         assert_eq!(state.recommendation, BuyRecommendation::FullBuy);
         assert_eq!(state.ally_credits.len(), 5);
+        assert!(state.can_full_buy_next); // 4000 + 3000 win = 7000 >= 3900
+    }
+
+    #[test]
+    fn compute_economy_can_full_buy_next_false_on_low_credits() {
+        let data = json!({
+            "allPlayers": [
+                { "team": "ORDER", "remainingMoney": 800 }
+            ],
+            "activePlayer": { "team": "ORDER", "remainingMoney": 800 }
+        });
+        let state = compute_economy(&data).unwrap();
+        // 800 + 3000 win = 3800 < 3900
+        assert!(!state.can_full_buy_next);
     }
 }
