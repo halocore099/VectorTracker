@@ -24,17 +24,21 @@
         "skipTaskbar": true,
         "resizable": false,
         "focus": false,
-        "visible": true
+        "visible": true,
+        "url": "/"
       },
       {
-        "label": "settings",
-        "title": "Vector Tracker Settings",
-        "width": 900,
-        "height": 700,
+        "label": "dashboard",
+        "title": "Vector Tracker",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 960,
+        "minHeight": 600,
         "decorations": true,
         "alwaysOnTop": false,
         "skipTaskbar": false,
-        "visible": false
+        "visible": false,
+        "url": "/dashboard"
       }
     ],
     "security": { "csp": null }

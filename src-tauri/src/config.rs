@@ -7,7 +7,19 @@ pub struct UserConfig {
     pub premium: bool,
     pub active_theme: String,
     pub plugins: PluginConfig,
+    #[serde(default)]
+    pub riot_id: String,
+    #[serde(default)]
+    pub riot_tag: String,
+    #[serde(default = "default_region")]
+    pub riot_region: String,
+    #[serde(default)]
+    pub riot_api_key: String,
+    #[serde(default)]
+    pub henrik_api_key: String,
 }
+
+fn default_region() -> String { "na".into() }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PluginConfig {
@@ -30,6 +42,11 @@ impl Default for UserConfig {
                 callout_keybind: "Alt".into(),
                 ghost_round_threshold: 3,
             },
+            riot_id: String::new(),
+            riot_tag: String::new(),
+            riot_region: "na".into(),
+            riot_api_key: String::new(),
+            henrik_api_key: String::new(),
         }
     }
 }
