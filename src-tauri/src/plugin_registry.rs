@@ -1,4 +1,3 @@
-// Plugin registry — implemented in Task 4
 use std::collections::HashSet;
 use crate::config::UserConfig;
 
@@ -22,4 +21,34 @@ impl PluginRegistry {
 
 pub fn default_ghost_tracker() -> crate::plugins::ghost_round::tracker::GhostTracker {
     crate::plugins::ghost_round::tracker::GhostTracker::new(3)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn loads_all_enabled_plugins_from_default_config() {
+        let config = UserConfig::default();
+        let registry = PluginRegistry::from_config(&config);
+        assert!(registry.is_enabled("economy_advisor"));
+        assert!(registry.is_enabled("map_callouts"));
+        assert!(registry.is_enabled("ghost_round"));
+    }
+
+    #[test]
+    fn respects_disabled_plugin() {
+        let mut config = UserConfig::default();
+        config.plugins.economy_advisor = false;
+        let registry = PluginRegistry::from_config(&config);
+        assert!(!registry.is_enabled("economy_advisor"));
+        assert!(registry.is_enabled("map_callouts"));
+    }
+
+    #[test]
+    fn unknown_plugin_is_not_enabled() {
+        let config = UserConfig::default();
+        let registry = PluginRegistry::from_config(&config);
+        assert!(!registry.is_enabled("nonexistent_plugin"));
+    }
 }
