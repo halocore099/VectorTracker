@@ -8,7 +8,7 @@ pub struct GhostState(pub Mutex<tracker::GhostTracker>);
 pub fn record_ghost_round(
     site: Option<String>,
     state: State<GhostState>,
-) -> Option<String> {
-    let mut tracker = state.0.lock().unwrap();
-    tracker.record_round(site.as_deref())
+) -> Result<Option<String>, String> {
+    let mut tracker = state.0.lock().map_err(|e| e.to_string())?;
+    Ok(tracker.record_round(site.as_deref()))
 }

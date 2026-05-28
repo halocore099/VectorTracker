@@ -33,18 +33,17 @@ impl Default for PluginConfig {
 pub fn load_config(_path: &std::path::PathBuf) -> UserConfig { UserConfig::default() }
 pub fn save_config(_path: &std::path::PathBuf, _config: &UserConfig) -> Result<(), std::io::Error> { Ok(()) }
 
-fn config_path(app: &tauri::AppHandle) -> std::path::PathBuf {
+#[tauri::command]
+pub fn get_config(app: tauri::AppHandle) -> UserConfig {
     app.path().app_data_dir()
-        .map(|p| p.join("config.json"))
+        .map(|p| load_config(&p.join("config.json")))
         .unwrap_or_default()
 }
 
 #[tauri::command]
-pub fn get_config(app: tauri::AppHandle) -> UserConfig {
-    load_config(&config_path(&app))
-}
-
-#[tauri::command]
 pub fn set_config(app: tauri::AppHandle, config: UserConfig) -> Result<(), String> {
-    save_config(&config_path(&app), &config).map_err(|e| e.to_string())
+    let path = app.path().app_data_dir()
+        .map_err(|e| e.to_string())?
+        .join("config.json");
+    save_config(&path, &config).map_err(|e| e.to_string())
 }

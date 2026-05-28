@@ -26,7 +26,7 @@ pub fn detect_phase(game_data: &serde_json::Value) -> Phase {
 
     if has_game_ended { return Phase::PostGame; }
 
-    if game_time % 100.0 < 30.0 {
+    if has_round_started && game_time % 100.0 < 30.0 {
         Phase::BuyPhase
     } else if has_round_started {
         Phase::LiveRound
@@ -41,10 +41,21 @@ mod tests {
     use serde_json::json;
 
     #[test]
-    fn detects_buy_phase() {
+    fn detects_agent_select() {
         let data = json!({
             "gameData": { "gameTime": 5.0, "gameMode": "CLASSIC" },
             "events": { "Events": [] }
+        });
+        assert_eq!(detect_phase(&data), Phase::AgentSelect);
+    }
+
+    #[test]
+    fn detects_buy_phase() {
+        let data = json!({
+            "gameData": { "gameTime": 105.0, "gameMode": "CLASSIC" },
+            "events": { "Events": [
+                { "EventName": "RoundStarted", "EventTime": 100.0 }
+            ]}
         });
         assert_eq!(detect_phase(&data), Phase::BuyPhase);
     }
@@ -52,9 +63,9 @@ mod tests {
     #[test]
     fn detects_live_round() {
         let data = json!({
-            "gameData": { "gameTime": 35.0, "gameMode": "CLASSIC" },
+            "gameData": { "gameTime": 135.0, "gameMode": "CLASSIC" },
             "events": { "Events": [
-                { "EventName": "RoundStarted", "EventTime": 30.0 }
+                { "EventName": "RoundStarted", "EventTime": 100.0 }
             ]}
         });
         assert_eq!(detect_phase(&data), Phase::LiveRound);
@@ -63,5 +74,16 @@ mod tests {
     #[test]
     fn returns_none_when_no_data() {
         assert_eq!(detect_phase(&serde_json::Value::Null), Phase::None);
+    }
+
+    #[test]
+    fn detects_post_game() {
+        let data = json!({
+            "gameData": { "gameTime": 200.0, "gameMode": "CLASSIC" },
+            "events": { "Events": [
+                { "EventName": "GameEnd", "EventTime": 195.0 }
+            ]}
+        });
+        assert_eq!(detect_phase(&data), Phase::PostGame);
     }
 }
