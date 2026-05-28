@@ -6,6 +6,7 @@
   import EconomyAdvisor from '../plugins/EconomyAdvisor.svelte';
   import CalloutOverlay from '../plugins/CalloutOverlay.svelte';
   import GhostRound from '../plugins/GhostRound.svelte';
+  import AllyRanks from '../plugins/AllyRanks.svelte';
 
   let activeTheme = $state('default');
   let previewMode = $state(false);
@@ -37,6 +38,13 @@
         onmousedown={(e) => startDrag('ghost', e)}
       >
         <GhostRound />
+      </div>
+
+      <div
+        style="position:absolute; left:{getPosition('ally_ranks').x}px; top:{getPosition('ally_ranks').y}px;"
+        onmousedown={(e) => startDrag('ally_ranks', e)}
+      >
+        <AllyRanks />
       </div>
 
       <CalloutOverlay />
