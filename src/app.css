@@ -1,10 +1,43 @@
 :root {
-  /* All --vt-* variables defined here — themes only override these */
-  --vt-accent: #ff4655;
+  /* Overlay widget background (semi-transparent — used by overlay widgets only) */
   --vt-bg: rgba(0, 0, 0, 0.75);
+
+  /* Dashboard backgrounds (opaque — used by dashboard window) */
+  --vt-bg-0: #0f0f17;
+  --vt-bg-1: #14141f;
+  --vt-bg-2: #1a1a2e;
+  --vt-bg-3: #222236;
+
+  /* Text */
   --vt-text: #ece8e1;
+  --vt-text-muted: rgba(236, 232, 225, 0.55);
+
+  /* Brand + status */
+  --vt-accent: #ff4655;
+  --vt-green: #4ade80;
+  --vt-yellow: #facc15;
+  --vt-orange: #fb923c;
+  --vt-red: #f87171;
+
+  /* Surface */
+  --vt-border: rgba(255, 255, 255, 0.08);
   --vt-radius: 4px;
+  --vt-radius-lg: 8px;
+
+  /* Typography */
   --vt-font: 'Inter', system-ui, sans-serif;
+
+  /* Spacing (4px grid) */
+  --vt-space-1: 4px;
+  --vt-space-2: 8px;
+  --vt-space-3: 12px;
+  --vt-space-4: 16px;
+  --vt-space-5: 20px;
+  --vt-space-6: 24px;
+
+  /* Elevation */
+  --vt-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --vt-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
 html { background: transparent; }

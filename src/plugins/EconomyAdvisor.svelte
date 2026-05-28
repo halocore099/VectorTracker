@@ -8,26 +8,33 @@
     ally_credits: number[];
   }
 
-  let state: EconState | null = null;
-  let visible = false;
+  let econ: EconState | null = $state(null);
+  let visible = $state(false);
   let unlistenPhase: (() => void) | null = null;
   let unlistenData: (() => void) | null = null;
 
-  const COLORS: Record<string, string> = {
-    FullBuy: '#4ade80',
-    HalfBuy: '#facc15',
-    Save: '#fb923c',
-    Eco: '#f87171',
+  const REC_COLORS: Record<string, string> = {
+    FullBuy: 'var(--vt-green)',
+    HalfBuy: 'var(--vt-yellow)',
+    Save: 'var(--vt-orange)',
+    Eco: 'var(--vt-red)',
+  };
+
+  const REC_LABELS: Record<string, string> = {
+    FullBuy: 'Full Buy',
+    HalfBuy: 'Half Buy',
+    Save: 'Save',
+    Eco: 'Eco',
   };
 
   function creditColor(c: number): string {
-    return c >= 3900 ? '#4ade80' : c >= 2500 ? '#facc15' : '#f87171';
+    return c >= 3900 ? 'var(--vt-green)' : c >= 2500 ? 'var(--vt-yellow)' : 'var(--vt-red)';
   }
 
   onMount(async () => {
     unlistenPhase = await listen<string>('phase_change', (e) => {
       visible = e.payload === 'buy_phase';
-      if (!visible) state = null;
+      if (!visible) econ = null;
     });
     unlistenData = await listen<any>('game_data', (e) => {
       if (!visible) return;
@@ -40,16 +47,16 @@
       if (credits.length === 0) return;
 
       const avg = credits.reduce((a, b) => a + b, 0) / credits.length;
-      const recommendation: EconState['recommendation'] =
+      const recommendation =
         avg >= 3900 ? 'FullBuy'
         : avg >= 2500 ? 'HalfBuy'
         : avg >= 1500 ? 'Save'
         : 'Eco';
       const myCredits: number = e.payload?.activePlayer?.remainingMoney ?? 0;
 
-      state = {
-        recommendation,
-        can_full_buy_next: myCredits + 3000 >= 3900, // save now + win next round income
+      econ = {
+        recommendation: recommendation as EconState['recommendation'],
+        can_full_buy_next: myCredits + 3000 >= 3900,
         ally_credits: credits,
       };
     });
@@ -61,17 +68,24 @@
   });
 </script>
 
-{#if visible && state}
+{#if visible && econ}
   <div class="economy-advisor interactive">
-    <div class="rec" style="color:{COLORS[state.recommendation]}">
-      {state.recommendation.replace(/([A-Z])/g, ' $1').trim()}
+    <div class="header">
+      <span class="label">ECONOMY</span>
+      <span class="rec" style="color:{REC_COLORS[econ.recommendation]}">
+        {REC_LABELS[econ.recommendation]}
+      </span>
     </div>
-    {#if state.can_full_buy_next}
+
+    {#if econ.can_full_buy_next}
       <div class="hint">Full buy available next round</div>
     {/if}
+
+    <div class="divider"></div>
+
     <div class="credits">
-      {#each state.ally_credits as c}
-        <span style="color:{creditColor(c)}">{c}</span>
+      {#each econ.ally_credits as c}
+        <span class="credit" style="color:{creditColor(c)}">{c.toLocaleString()}</span>
       {/each}
     </div>
   </div>
@@ -84,12 +98,53 @@
     left: 20px;
     background: var(--vt-bg);
     border: 1px solid var(--vt-border);
-    border-radius: var(--vt-radius);
-    padding: 8px 12px;
-    min-width: 160px;
+    border-radius: var(--vt-radius-lg);
+    padding: var(--vt-space-3) var(--vt-space-3);
+    min-width: 170px;
     font-size: 13px;
+    backdrop-filter: blur(4px);
+    box-shadow: var(--vt-shadow-md);
   }
-  .rec { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
-  .hint { color: var(--vt-text); opacity: 0.7; font-size: 11px; margin-bottom: 4px; }
-  .credits { display: flex; gap: 6px; font-variant-numeric: tabular-nums; }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: var(--vt-space-1);
+  }
+
+  .label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--vt-text-muted);
+    text-transform: uppercase;
+  }
+
+  .rec {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  .hint {
+    font-size: 11px;
+    color: var(--vt-text-muted);
+    margin-bottom: var(--vt-space-1);
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--vt-border);
+    margin: var(--vt-space-2) 0;
+  }
+
+  .credits {
+    display: flex;
+    gap: var(--vt-space-2);
+    flex-wrap: wrap;
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    font-weight: 600;
+  }
 </style>
