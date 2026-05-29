@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Pin, PinOff, Settings, X } from '@lucide/svelte';
   import { invoke } from '@tauri-apps/api/core';
+  import { hexAlpha } from '$lib/utils/color';
 
   type Phase = 'none' | 'agent_select' | 'buy_phase' | 'live_round' | 'post_game';
 
@@ -33,13 +34,6 @@
   const label = $derived(PHASE_LABELS[phase]);
   const color = $derived(PHASE_COLORS[phase]);
   const inGame = $derived(phase !== 'none');
-
-  function hexAlpha(hex: string, a: number): string {
-    const r = parseInt(hex.slice(1, 3), 16);
-    const g = parseInt(hex.slice(3, 5), 16);
-    const b = parseInt(hex.slice(5, 7), 16);
-    return `rgba(${r},${g},${b},${a})`;
-  }
 
   const pillBg = $derived(hexAlpha(color, 0.12));
   const pillBorder = $derived(hexAlpha(color, 0.3));

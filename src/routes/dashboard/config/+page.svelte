@@ -8,25 +8,30 @@
     riot_id: string;
     riot_tag: string;
     riot_region: string;
-    henrik_api_key: string;
     riot_api_key: string;
+    henrik_api_key: string;
+    premium: boolean;
+    active_theme: string;
+    plugins: {
+      economy_advisor: boolean;
+      map_callouts: boolean;
+      ghost_round: boolean;
+      callout_keybind: string;
+      ghost_round_threshold: number;
+    };
   }
 
   let config: UserConfig | null = $state(null);
   let saving = $state(false);
   let saved = $state(false);
   let autoSurface = $state(true);
+  let allyRanksEnabled = $state(true);
 
   const PLUGINS = [
-    { key: 'economy',    label: 'Economy Advisor', desc: 'Team buy recommendations at buy phase' },
-    { key: 'ghost',      label: 'Ghost Round',      desc: 'Nudge after 3+ first deaths on same site' },
-    { key: 'callouts',   label: 'Map Callouts',     desc: 'Hold Alt to show callout labels' },
-    { key: 'ally_ranks', label: 'Ally Ranks',       desc: 'Show ally ranks during agent select' },
+    { key: 'economy',  field: 'economy_advisor' as keyof UserConfig['plugins'], label: 'Economy Advisor', desc: 'Team buy recommendations at buy phase' },
+    { key: 'callouts', field: 'map_callouts'    as keyof UserConfig['plugins'], label: 'Map Callouts',     desc: 'Hold Alt to show callout labels' },
+    { key: 'ghost',    field: 'ghost_round'     as keyof UserConfig['plugins'], label: 'Ghost Round',      desc: 'Nudge after 3+ first deaths on same site' },
   ];
-
-  let pluginEnabled: Record<string, boolean> = $state(
-    Object.fromEntries(PLUGINS.map((p) => [p.key, true]))
-  );
 
   onMount(async () => {
     try {
@@ -35,6 +40,7 @@
       console.error('Failed to load config:', e);
     }
     autoSurface = localStorage.getItem('vt-auto-surface') !== 'false';
+    allyRanksEnabled = localStorage.getItem('vt-plugin-ally-ranks') !== 'false';
   });
 
   async function save() {
@@ -54,6 +60,11 @@
   function setAutoSurface(v: boolean) {
     autoSurface = v;
     localStorage.setItem('vt-auto-surface', String(v));
+  }
+
+  function setAllyRanks(v: boolean) {
+    allyRanksEnabled = v;
+    localStorage.setItem('vt-plugin-ally-ranks', String(v));
   }
 </script>
 
@@ -85,6 +96,12 @@
             </select>
           </div>
           <div class="field">
+            <label for="riot-api-key">
+              Riot API Key <span class="muted">(optional — direct Riot API access)</span>
+            </label>
+            <input id="riot-api-key" type="password" bind:value={config.riot_api_key} placeholder="RGAPI-…" />
+          </div>
+          <div class="field">
             <label for="henrik-key">
               Henrik API Key <span class="muted">(optional — raises rate limits)</span>
             </label>
@@ -105,20 +122,34 @@
   <section>
     <h2>Overlay Plugins</h2>
     <div class="plugin-list">
-      {#each PLUGINS as plugin (plugin.key)}
-        <Card padding="var(--vt-space-3) var(--vt-space-4)">
-          <div class="plugin-row">
-            <div>
-              <div class="plugin-name">{plugin.label}</div>
-              <div class="plugin-desc muted">{plugin.desc}</div>
+      {#if config}
+        {#each PLUGINS as plugin (plugin.key)}
+          <Card padding="var(--vt-space-3) var(--vt-space-4)">
+            <div class="plugin-row">
+              <div>
+                <div class="plugin-name">{plugin.label}</div>
+                <div class="plugin-desc muted">{plugin.desc}</div>
+              </div>
+              <Toggle
+                checked={config.plugins[plugin.field] as boolean}
+                onchange={(v) => {
+                  if (config) (config.plugins[plugin.field] as boolean) = v;
+                  save();
+                }}
+              />
             </div>
-            <Toggle
-              checked={pluginEnabled[plugin.key]}
-              onchange={(v) => (pluginEnabled[plugin.key] = v)}
-            />
+          </Card>
+        {/each}
+      {/if}
+      <Card padding="var(--vt-space-3) var(--vt-space-4)">
+        <div class="plugin-row">
+          <div>
+            <div class="plugin-name">Ally Ranks</div>
+            <div class="plugin-desc muted">Show ally ranks during agent select</div>
           </div>
-        </Card>
-      {/each}
+          <Toggle checked={allyRanksEnabled} onchange={setAllyRanks} />
+        </div>
+      </Card>
     </div>
   </section>
 

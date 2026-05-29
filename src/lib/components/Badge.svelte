@@ -1,5 +1,6 @@
 <script lang="ts">
   import { colorFromRank } from '$lib/utils/rank';
+  import { hexAlpha } from '$lib/utils/color';
 
   interface Props {
     rank: string;
@@ -16,13 +17,6 @@
     return parts.length >= 2
       ? parts[0].slice(0, 2).toUpperCase() + parts[1]
       : r.slice(0, 3).toUpperCase();
-  }
-
-  function hexAlpha(hex: string, a: number): string {
-    const r = parseInt(hex.slice(1, 3), 16);
-    const g = parseInt(hex.slice(3, 5), 16);
-    const b = parseInt(hex.slice(5, 7), 16);
-    return `rgba(${r},${g},${b},${a})`;
   }
 
   const bg = $derived(hexAlpha(color, 0.12));

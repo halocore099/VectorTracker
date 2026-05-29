@@ -15,12 +15,12 @@
   let phase = $state<Phase>('none');
   let map = $state('');
   let pinned = $state(false);
-  let autoSurface = $state(true);
 
   const currentPath = $derived($page.url.pathname);
 
   async function handlePhaseChange(newPhase: Phase) {
     phase = newPhase;
+    const autoSurface = localStorage.getItem('vt-auto-surface') !== 'false';
     if (!autoSurface) return;
     if (newPhase === 'agent_select') {
       try { await invoke('show_dashboard'); } catch { /* dev */ }
@@ -35,7 +35,6 @@
 
   onMount(async () => {
     pinned = localStorage.getItem('vt-pinned') === 'true';
-    autoSurface = localStorage.getItem('vt-auto-surface') !== 'false';
 
     try {
       unlistens.push(await listen<Phase>('phase_change', (e) => {
