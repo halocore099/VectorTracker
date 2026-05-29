@@ -1,5 +1,5 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
-  onMount(() => goto('/dashboard/home', { replaceState: true }));
+  onMount(() => goto('/dashboard/live', { replaceState: true }));
 </script>
