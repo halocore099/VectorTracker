@@ -1,41 +1,58 @@
 <script lang="ts">
+  import { colorFromRank } from '$lib/utils/rank';
+
   interface Props {
     rank: string;
   }
 
-  let { rank }: Props = $props();
+  let { rank = 'Unranked' }: Props = $props();
 
-  const TIER_COLORS: Record<string, string> = {
-    Iron: '#8b7355',
-    Bronze: '#a0522d',
-    Silver: '#9aa0b0',
-    Gold: '#facc15',
-    Platinum: '#4dd1e7',
-    Diamond: '#b47fef',
-    Ascendant: '#4ade80',
-    Immortal: '#f87171',
-    Radiant: '#ffe566',
-    Unranked: '#555566',
-  };
+  const color = $derived(colorFromRank(rank));
 
-  const tier = $derived(
-    Object.keys(TIER_COLORS).find((t) => rank.startsWith(t)) ?? 'Unranked'
-  );
-  const color = $derived(TIER_COLORS[tier]);
+  function abbrev(r: string): string {
+    if (r === 'Radiant') return 'RR';
+    if (r === 'Unranked') return '—';
+    const parts = r.split(' ');
+    return parts.length >= 2
+      ? parts[0].slice(0, 2).toUpperCase() + parts[1]
+      : r.slice(0, 3).toUpperCase();
+  }
+
+  function hexAlpha(hex: string, a: number): string {
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    return `rgba(${r},${g},${b},${a})`;
+  }
+
+  const bg = $derived(hexAlpha(color, 0.12));
+  const border = $derived(hexAlpha(color, 0.35));
 </script>
 
-<span class="badge" style="color:{color}; border-color:{color}33">{rank || 'Unranked'}</span>
+<span class="badge" style="color:{color}; background:{bg}; border-color:{border}">
+  <span class="dot" style="background:{color}"></span>
+  {abbrev(rank)}
+</span>
 
 <style>
   .badge {
-    display: inline-block;
-    padding: 2px 7px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
     border: 1px solid;
-    border-radius: 3px;
+    border-radius: 4px;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
   }
 </style>
