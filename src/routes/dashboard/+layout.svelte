@@ -1,47 +1,85 @@
 <script lang="ts">
   import { page } from '$app/stores';
-  import NavItem from '$lib/components/NavItem.svelte';
+  import { goto } from '$app/navigation';
+  import { invoke } from '@tauri-apps/api/core';
+  import { listen } from '@tauri-apps/api/event';
+  import { onMount, onDestroy } from 'svelte';
   import type { Snippet } from 'svelte';
+  import PhaseBar from '$lib/components/PhaseBar.svelte';
+  import BottomNav from '$lib/components/BottomNav.svelte';
 
   let { children }: { children: Snippet } = $props();
-  let collapsed = $state(false);
 
-  const path = $derived($page.url.pathname);
+  type Phase = 'none' | 'agent_select' | 'buy_phase' | 'live_round' | 'post_game';
+
+  let phase = $state<Phase>('none');
+  let map = $state('');
+  let pinned = $state(false);
+  let autoSurface = $state(true);
+
+  const currentPath = $derived($page.url.pathname);
+
+  async function handlePhaseChange(newPhase: Phase) {
+    phase = newPhase;
+    if (!autoSurface) return;
+    if (newPhase === 'agent_select') {
+      try { await invoke('show_dashboard'); } catch { /* dev */ }
+      if (!pinned) goto('/dashboard/live');
+    } else if (newPhase === 'post_game') {
+      try { await invoke('show_dashboard'); } catch { /* dev */ }
+      if (!pinned) goto('/dashboard/match');
+    }
+  }
+
+  const unlistens: (() => void)[] = [];
+
+  onMount(async () => {
+    pinned = localStorage.getItem('vt-pinned') === 'true';
+    autoSurface = localStorage.getItem('vt-auto-surface') !== 'false';
+
+    try {
+      unlistens.push(await listen<Phase>('phase_change', (e) => {
+        handlePhaseChange(e.payload);
+      }));
+      // map_detected is emitted by the poller in Phase 3B; no-op until then
+      unlistens.push(await listen<string>('map_detected', (e) => {
+        map = e.payload;
+      }));
+    } catch { /* dev browser — no Tauri */ }
+  });
+
+  onDestroy(() => unlistens.forEach((u) => u()));
+
+  function togglePin() {
+    pinned = !pinned;
+    localStorage.setItem('vt-pinned', String(pinned));
+  }
 </script>
 
 <svelte:head>
   <style>
     body {
-      background: var(--vt-bg-1) !important;
-      overflow: auto !important;
+      background: var(--vt-bg-0) !important;
+      overflow: hidden !important;
       pointer-events: auto !important;
     }
   </style>
 </svelte:head>
 
-<div class="shell" class:collapsed>
-  <aside class="sidebar">
-    <div class="logo">
-      {#if !collapsed}<span class="logo-text">VT</span>{:else}<span>▶</span>{/if}
-    </div>
-
-    <nav class="nav">
-      <NavItem href="/dashboard/home"     label="Home"       icon="⌂" active={path === '/dashboard/home'}     {collapsed} />
-      <NavItem href="/dashboard/live"     label="Live Match" icon="◉" active={path === '/dashboard/live'}     {collapsed} />
-      <NavItem href="/dashboard/history"  label="History"    icon="≡" active={path === '/dashboard/history'}  {collapsed} />
-      <NavItem href="/dashboard/overlay"  label="Overlay"    icon="⧉" active={path === '/dashboard/overlay'}  {collapsed} />
-      <NavItem href="/dashboard/shop"     label="Shop"       icon="⬡" active={path === '/dashboard/shop'}     {collapsed} />
-      <NavItem href="/dashboard/settings" label="Settings"   icon="⚙" active={path === '/dashboard/settings'} {collapsed} />
-    </nav>
-
-    <button class="collapse-btn" onclick={() => (collapsed = !collapsed)}>
-      {collapsed ? '›' : '‹'}
-    </button>
-  </aside>
+<div class="shell">
+  <PhaseBar
+    {phase}
+    {map}
+    {pinned}
+    ontogglepin={togglePin}
+    onopensettings={() => goto('/dashboard/config')}
+  />
 
   <main class="content">
     {@render children()}
   </main>
+
+  <BottomNav {currentPath} />
 </div>
 
 <style>
@@ -49,57 +87,18 @@
 
   .shell {
     display: flex;
+    flex-direction: column;
     height: 100vh;
-    background: var(--vt-bg-1);
+    background: var(--vt-bg-0);
     color: var(--vt-text);
     font-family: var(--vt-font);
     overflow: hidden;
   }
 
-  .sidebar {
-    width: 200px;
-    background: var(--vt-bg-0);
-    border-right: 1px solid var(--vt-border);
-    display: flex;
-    flex-direction: column;
-    padding: var(--vt-space-3);
-    gap: var(--vt-space-1);
-    flex-shrink: 0;
-    transition: width 0.2s;
-  }
-  .shell.collapsed .sidebar { width: 56px; }
-
-  .logo {
-    padding: var(--vt-space-2) var(--vt-space-3);
-    margin-bottom: var(--vt-space-3);
-    font-size: 18px;
-    font-weight: 900;
-    color: var(--vt-accent);
-    letter-spacing: 0.05em;
-  }
-  .logo-text { white-space: nowrap; }
-
-  .nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
-
-  .collapse-btn {
-    background: transparent;
-    border: 1px solid var(--vt-border);
-    border-radius: var(--vt-radius);
-    color: var(--vt-text-muted);
-    cursor: pointer;
-    padding: 4px;
-    font-size: 14px;
-    line-height: 1;
-    align-self: flex-end;
-    transition: color 0.15s;
-    margin-top: var(--vt-space-2);
-  }
-  .collapse-btn:hover { color: var(--vt-text); }
-
   .content {
     flex: 1;
     overflow-y: auto;
-    padding: var(--vt-space-6);
-    background: var(--vt-bg-1);
+    padding: var(--vt-space-5) var(--vt-space-6);
+    background: var(--vt-bg-0);
   }
 </style>
