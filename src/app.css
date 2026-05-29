@@ -1,28 +1,32 @@
 :root {
-  /* Overlay widget background (semi-transparent — used by overlay widgets only) */
+  /* Overlay widget background */
   --vt-bg: rgba(0, 0, 0, 0.75);
 
-  /* Dashboard backgrounds (opaque — used by dashboard window) */
-  --vt-bg-0: #0f0f17;
-  --vt-bg-1: #14141f;
-  --vt-bg-2: #1a1a2e;
-  --vt-bg-3: #222236;
+  /* Dashboard backgrounds */
+  --vt-bg-0: #0a0b0d;
+  --vt-bg-1: #111318;
+  --vt-bg-2: #1a1d24;
+  --vt-bg-3: #22262f;
 
   /* Text */
   --vt-text: #ece8e1;
-  --vt-text-muted: rgba(236, 232, 225, 0.55);
+  --vt-text-muted: #9ba3af;
 
   /* Brand + status */
   --vt-accent: #ff4655;
-  --vt-green: #4ade80;
+  --vt-attack: #ff4655;
+  --vt-defense: #4fc3f7;
+  --vt-green: #22c55e;
   --vt-yellow: #facc15;
   --vt-orange: #fb923c;
-  --vt-red: #f87171;
+  --vt-red: #ef4444;
 
   /* Surface */
-  --vt-border: rgba(255, 255, 255, 0.08);
+  --vt-border: #ffffff14;
   --vt-radius: 4px;
   --vt-radius-lg: 8px;
+  --vt-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --vt-shadow-md: 0 2px 12px rgba(0, 0, 0, 0.6);
 
   /* Typography */
   --vt-font: 'Inter', system-ui, sans-serif;
@@ -35,9 +39,9 @@
   --vt-space-5: 20px;
   --vt-space-6: 24px;
 
-  /* Elevation */
-  --vt-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --vt-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  /* Layout constants */
+  --vt-phasebar-h: 40px;
+  --vt-bottomnav-h: 52px;
 }
 
 html { background: transparent; }
