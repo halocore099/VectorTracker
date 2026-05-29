@@ -4,6 +4,7 @@
   import { onMount, onDestroy } from 'svelte';
   import Card from '$lib/components/Card.svelte';
   import Badge from '$lib/components/Badge.svelte';
+  import { agentPortraitUrl, agentColor } from '$lib/utils/agent';
 
   type Phase = 'none' | 'agent_select' | 'buy_phase' | 'live_round' | 'post_game';
 
@@ -122,15 +123,26 @@
       <div class="team-col">
         <div class="team-label attack">ATTACK</div>
         {#each attackPlayers as p (p.riot_id)}
+          {@const portrait = agentPortraitUrl(p.agent)}
+          {@const color = agentColor(p.agent)}
           <div class="player-card {p.is_self ? 'self' : ''}">
-            <div class="agent">{p.agent || '—'}</div>
-            <div class="name">{displayName(p.riot_id)}</div>
+            <div class="card-top">
+              <div class="agent-icon" style="background:{color}22">
+                {#if portrait}
+                  <img src={portrait} alt={p.agent} width="32" height="32" loading="lazy" />
+                {:else}
+                  <span style="color:{color}">{p.agent.slice(0, 2).toUpperCase()}</span>
+                {/if}
+              </div>
+              <div class="card-identity">
+                <div class="cname">{displayName(p.riot_id)}</div>
+                <div class="agent-label">{p.agent || '—'}</div>
+              </div>
+            </div>
             {#if p.stats_available}
               <div class="rank-row">
                 <Badge rank={p.rank} />
-                {#if p.peak_rank !== p.rank}
-                  <span class="peak">Peak: {p.peak_rank}</span>
-                {/if}
+                {#if p.peak_rank !== p.rank}<span class="peak">↑ {p.peak_rank}</span>{/if}
               </div>
               <div class="stats-row">
                 <span class="stat">WR <b>{pct(p.win_rate)}</b></span>
@@ -139,13 +151,11 @@
               </div>
               {#if p.top_agents.length > 0}
                 <div class="agents-row">
-                  {#each p.top_agents as a}
-                    <span class="agent-chip">{a}</span>
-                  {/each}
+                  {#each p.top_agents as a}<span class="agent-chip">{a}</span>{/each}
                 </div>
               {/if}
             {:else}
-              <span class="muted small">Stats unavailable</span>
+              <span class="unavail">Stats unavailable</span>
             {/if}
           </div>
         {/each}
@@ -157,15 +167,26 @@
       <div class="team-col">
         <div class="team-label defense">DEFENSE</div>
         {#each defensePlayers as p (p.riot_id)}
+          {@const portrait = agentPortraitUrl(p.agent)}
+          {@const color = agentColor(p.agent)}
           <div class="player-card {p.is_self ? 'self' : ''}">
-            <div class="agent">{p.agent || '—'}</div>
-            <div class="name">{displayName(p.riot_id)}</div>
+            <div class="card-top">
+              <div class="agent-icon" style="background:{color}22">
+                {#if portrait}
+                  <img src={portrait} alt={p.agent} width="32" height="32" loading="lazy" />
+                {:else}
+                  <span style="color:{color}">{p.agent.slice(0, 2).toUpperCase()}</span>
+                {/if}
+              </div>
+              <div class="card-identity">
+                <div class="cname">{displayName(p.riot_id)}</div>
+                <div class="agent-label">{p.agent || '—'}</div>
+              </div>
+            </div>
             {#if p.stats_available}
               <div class="rank-row">
                 <Badge rank={p.rank} />
-                {#if p.peak_rank !== p.rank}
-                  <span class="peak">Peak: {p.peak_rank}</span>
-                {/if}
+                {#if p.peak_rank !== p.rank}<span class="peak">↑ {p.peak_rank}</span>{/if}
               </div>
               <div class="stats-row">
                 <span class="stat">WR <b>{pct(p.win_rate)}</b></span>
@@ -174,13 +195,11 @@
               </div>
               {#if p.top_agents.length > 0}
                 <div class="agents-row">
-                  {#each p.top_agents as a}
-                    <span class="agent-chip">{a}</span>
-                  {/each}
+                  {#each p.top_agents as a}<span class="agent-chip">{a}</span>{/each}
                 </div>
               {/if}
             {:else}
-              <span class="muted small">Stats unavailable</span>
+              <span class="unavail">Stats unavailable</span>
             {/if}
           </div>
         {/each}
@@ -266,92 +285,44 @@
     width: fit-content;
   }
 
-  .team-label.attack {
-    background: rgba(239, 68, 68, 0.12);
-    color: var(--vt-red);
-  }
-
-  .team-label.defense {
-    background: rgba(96, 165, 250, 0.12);
-    color: #60a5fa;
-  }
+  .team-label.attack { background: rgba(255,70,85,0.12); color: var(--vt-attack); }
+  .team-label.defense { background: rgba(79,195,247,0.12); color: var(--vt-defense); }
 
   .player-card {
-    background: var(--vt-bg-2);
+    background: var(--vt-bg-1);
     border: 1px solid var(--vt-border);
     border-radius: var(--vt-radius-lg);
     padding: var(--vt-space-3);
-    display: flex;
-    flex-direction: column;
-    gap: var(--vt-space-1);
+    display: flex; flex-direction: column; gap: var(--vt-space-2);
     transition: border-color 0.15s;
   }
+  .player-card.self { border-color: var(--vt-accent); box-shadow: 0 0 0 1px var(--vt-accent); }
 
-  .player-card.self {
-    border-color: var(--vt-accent);
-    box-shadow: 0 0 0 1px var(--vt-accent);
-  }
+  .card-top { display: flex; align-items: center; gap: var(--vt-space-2); }
 
-  .agent {
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--vt-text-muted);
+  .agent-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+    flex-shrink: 0; overflow: hidden;
   }
+  .agent-icon img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 
-  .name {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--vt-text);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+  .card-identity { min-width: 0; }
+  .cname { font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .agent-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--vt-text-muted); margin-top: 1px; }
 
-  .rank-row {
-    display: flex;
-    align-items: center;
-    gap: var(--vt-space-2);
-    margin-top: var(--vt-space-1);
-  }
+  .rank-row { display: flex; align-items: center; gap: var(--vt-space-2); }
+  .peak { font-size: 11px; color: var(--vt-text-muted); }
 
-  .peak {
-    font-size: 11px;
-    color: var(--vt-text-muted);
-  }
+  .stats-row { display: flex; align-items: center; gap: var(--vt-space-2); font-size: 12px; color: var(--vt-text-muted); }
+  .stat b { color: var(--vt-text); font-weight: 600; }
+  .sep { color: var(--vt-border); }
 
-  .stats-row {
-    display: flex;
-    align-items: center;
-    gap: var(--vt-space-2);
-    font-size: 12px;
-    color: var(--vt-text-muted);
-  }
-
-  .stat b {
-    color: var(--vt-text);
-    font-weight: 600;
-  }
-
-  .sep {
-    color: var(--vt-border);
-  }
-
-  .agents-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--vt-space-1);
-    margin-top: var(--vt-space-1);
-  }
-
-  .agent-chip {
-    font-size: 10px;
-    padding: 2px 6px;
-    background: var(--vt-bg-3);
-    border-radius: 999px;
-    color: var(--vt-text-muted);
-  }
+  .agents-row { display: flex; flex-wrap: wrap; gap: 4px; }
+  .agent-chip { font-size: 10px; padding: 2px 6px; background: var(--vt-bg-3); border-radius: 999px; color: var(--vt-text-muted); }
+  .unavail { font-size: 12px; color: var(--vt-text-muted); font-style: italic; }
 
   .idle {
     display: flex;
