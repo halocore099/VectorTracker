@@ -39,7 +39,7 @@ export function agentSlug(name: string): string {
 export function agentPortraitUrl(name: string): string | null {
   const uuid = AGENT_UUIDS[name];
   if (!uuid) return null;
-  return `https://media.valorant-api.com/agents/${uuid}/displayiconsmall.png`;
+  return `https://media.valorant-api.com/agents/${uuid}/displayicon.png`;
 }
 
 export function agentColor(name: string): string {
