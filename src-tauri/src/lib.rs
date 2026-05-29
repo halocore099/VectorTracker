@@ -135,6 +135,15 @@ async fn get_live_match(
     Ok(live_match::LiveMatchData { players })
 }
 
+#[tauri::command]
+fn show_dashboard(app: tauri::AppHandle) -> Result<(), String> {
+    if let Some(win) = app.get_webview_window("dashboard") {
+        win.show().map_err(|e| e.to_string())?;
+        win.set_focus().map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -205,6 +214,7 @@ pub fn run() {
             get_match_history,
             record_match,
             get_live_match,
+            show_dashboard,
         ])
         .run(tauri::generate_context!())
         .expect("error while running vector tracker");
