@@ -173,6 +173,13 @@ pub fn run() {
                 })
                 .build(app)?;
 
+            // Overlay must ignore all cursor events so clicks pass through to
+            // whatever is beneath it (games, dashboard, other apps).
+            // CSS pointer-events:none only affects the web layer, not the OS.
+            if let Some(overlay) = app.get_webview_window("overlay") {
+                let _ = overlay.set_ignore_cursor_events(true);
+            }
+
             // In dev: open dashboard immediately so there's something to look at
             #[cfg(dev)]
             if let Some(win) = app.get_webview_window("dashboard") {
